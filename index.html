@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>แบบฟอร์มขอโอนย้ายสาขาวิชาต่างคณะ</title>
+</head>
+<body class="bg-gray-100 py-10">
+  <div class="max-w-3xl mx-auto bg-white p-8 shadow rounded">
+    <h1 class="text-2xl font-bold mb-6 text-center">แบบฟอร์มขอโอนย้ายสาขาวิชาต่างคณะ</h1>
+
+    <form id="transferForm">
+      <!-- ส่วนที่ 1: ข้อมูลนักศึกษา -->
+      <div class="mb-4">
+        <label class="block font-medium">ชื่อ - นามสกุล:</label>
+        <input type="text" name="fullname" class="w-full p-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">รหัสนักศึกษา:</label>
+        <input type="text" name="student_id" class="w-full p-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">เบอร์โทรศัพท์มือถือ:</label>
+        <input type="tel" name="phone" class="w-full p-2 border rounded" pattern="^0[689]\d{8}$" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">หลักสูตร:</label>
+        <select name="program" class="w-full p-2 border rounded" required>
+          <option value="">-- เลือกหลักสูตร --</option>
+          <option value="4">4 ปี</option>
+          <option value="2">4 ปี เทียบเข้าเรียน (2 ปี)</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">ประเภทภาค:</label>
+        <select name="session" class="w-full p-2 border rounded" required>
+          <option value="">-- เลือกภาค --</option>
+          <option value="ปกติ">ภาคปกติ</option>
+          <option value="สมทบ">ภาคสมทบ</option>
+        </select>
+      </div>
+
+      <!-- สาขาเดิมและใหม่ -->
+      <div class="mb-4">
+        <label class="block font-medium">สาขาวิชาเดิม:</label>
+        <input type="text" name="old_major" class="w-full p-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">คณะเดิม:</label>
+        <input type="text" name="old_faculty" class="w-full p-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">สาขาวิชาที่ต้องการย้ายไป:</label>
+        <input type="text" name="new_major" class="w-full p-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-medium">เหตุผลที่ต้องการโอนย้าย:</label>
+        <textarea name="reason" rows="3" class="w-full p-2 border rounded" required></textarea>
+      </div>
+
+      <!-- เงื่อนไขการโอนย้าย -->
+      <div class="mb-6">
+        <p class="font-bold mb-2">เงื่อนไขการโอนย้าย (ตรวจสอบให้ครบก่อนยื่น):</p>
+        <ul class="list-disc list-inside text-sm text-gray-700">
+          <li>ศึกษาในสาขาเดิมไม่น้อยกว่า 1 หรือ 2 ภาคเรียน</li>
+          <li>มีหน่วยกิตสะสมครบ (18 หน่วยกิตสำหรับเทียบเข้า / 30 หน่วยกิตสำหรับ 4 ปี)</li>
+          <li>มี GPA ไม่น้อยกว่า 2.00</li>
+        </ul>
+      </div>
+
+      <!-- ปุ่มส่ง -->
+      <button type="submit" class="w-full bg-blue-500 text-white p-3 rounded hover:bg-blue-600">ยืนยันคำร้อง</button>
+    </form>
+  </div>
+</body>
+</html>
